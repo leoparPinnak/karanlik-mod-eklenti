@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Karanlık Mod & Parlaklık</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="head">
+    <div class="site-info">
+      <div class="icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </div>
+      <div class="titles">
+        <span class="label">Karanlık Mod</span>
+        <span id="siteHost" class="host">—</span>
+      </div>
+    </div>
+    <label class="switch" title="Bu sitede Karanlık Modu aç/kapat">
+      <input type="checkbox" id="darkToggle" />
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <main class="body">
+    <div id="errBox" class="err-box" hidden></div>
+
+    <section class="brightness">
+      <div class="row">
+        <span class="b-label">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          Parlaklık
+        </span>
+        <span class="val" id="dimVal">100%</span>
+      </div>
+      <input type="range" id="dim" min="15" max="100" step="1" value="100" />
+    </section>
+
+    <section class="default-row">
+      <div class="d-info">
+        <span class="d-label">Yeni sitelerde karanlık mod</span>
+        <span class="d-state" id="defaultDarkState">Açık</span>
+      </div>
+      <label class="switch sm" title="Ayar yapılmamış yeni sitelerde Karanlık Mod varsayılan olarak açık veya kapalı başlasın">
+        <input type="checkbox" id="defaultDarkToggle" checked />
+        <span class="slider"></span>
+      </label>
+    </section>
+
+    <footer class="foot">
+      <button id="resetSite" class="reset-btn" title="Bu sitenin ayarlarını varsayılana döndür">Sıfırla</button>
+      <span class="keys">Alt+Shift+D · Alt+Shift+B</span>
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
